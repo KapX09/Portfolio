@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Krishykumari Solanki</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #1a1d24;
+    --border: #1e2229;
+    --accent: #00e5a0;
+    --accent2: #3b82f6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --muted2: #4a5568;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.35;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,160,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,160,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 16px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10,12,16,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: 0.05em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.08em; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+  section { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; padding: 80px 48px; }
+  .label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  .label::before { content: '//'; opacity: 0.5; }
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 120px; }
+  .hero-status { font-family: var(--mono); font-size: 12px; color: var(--accent); display: flex; align-items: center; gap: 8px; margin-bottom: 32px; opacity: 0; animation: fadeUp 0.6s 0.2s forwards; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+  h1 { font-family: var(--mono); font-size: clamp(36px, 6vw, 68px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; color: var(--text); }
+  h1 span { color: var(--accent); }
+  .hero-sub { font-family: var(--sans); font-size: 15.5px; color: var(--muted); max-width: 560px; margin-top: 24px; line-height: 1.8; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .hero-tag { font-family: var(--mono); font-size: 11px; padding: 5px 12px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); background: var(--surface); }
+  .hero-cta { display: flex; gap: 16px; margin-top: 40px; }
+  .btn { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; padding: 12px 24px; border-radius: 4px; text-decoration: none; transition: all 0.2s; cursor: pointer; border: none; }
+  .btn-primary { background: var(--accent); color: #0a0c10; font-weight: 700; }
+  .btn-primary:hover { background: #00ffb0; transform: translateY(-1px); }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .section-title { font-family: var(--mono); font-size: clamp(22px, 3vw, 32px); font-weight: 700; color: var(--text); margin-bottom: 48px; display: flex; align-items: center; gap: 16px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 64px; align-items: start; }
+  .about-text p { color: var(--muted); margin-bottom: 18px; font-size: 14.5px; line-height: 1.8; }
+  .about-text p strong { color: var(--text); }
+  .nielit-badge { margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; padding: 14px 18px; border: 1px solid rgba(0,229,160,0.3); border-radius: 6px; background: rgba(0,229,160,0.04); }
+  .nielit-badge-icon { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.1em; flex-shrink: 0; }
+  .nielit-badge-text { font-size: 12.5px; color: var(--text); line-height: 1.4; }
+  .nielit-badge-sub { font-family: var(--mono); font-size: 10px; color: var(--muted); display: block; margin-top: 3px; }
+  /* SKILLS */
+  .skills-section { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; transition: border-color 0.2s; }
+  .skill-group:hover { border-color: var(--accent); }
+  .skill-group-title { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: var(--mono); font-size: 11px; padding: 4px 10px; border-radius: 3px; background: var(--surface2); color: var(--muted); border: 1px solid var(--border); transition: all 0.15s; }
+  .tag:hover { border-color: var(--accent); color: var(--accent); }
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 28px; position: relative; overflow: hidden; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; height: 100%; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .project-card.featured { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; padding: 32px; }
+  .project-card.featured::before { background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+  .project-type { font-family: var(--mono); font-size: 10px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px; }
+  .project-name { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 14px; line-height: 1.3; }
+  .project-desc { font-size: 14.5px; color: var(--muted); line-height: 1.75; margin-bottom: 20px; flex: 1; }
+  .project-tech-row { font-family: var(--mono); font-size: 10.5px; color: var(--muted2); margin-bottom: 20px; letter-spacing: 0.03em; }
+  .project-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .stack-tag { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border-radius: 2px; background: rgba(0,229,160,0.06); color: var(--accent); border: 1px solid rgba(0,229,160,0.15); }
+  .project-link { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+  .project-link:hover { color: var(--accent); }
+  .project-highlights { display: flex; flex-direction: column; gap: 12px; }
+  .highlight-item { display: flex; gap: 10px; align-items: flex-start; font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .highlight-item::before { content: '›'; color: var(--accent); font-family: var(--mono); flex-shrink: 0; margin-top: 1px; }
+  /* SMALL PROJECTS */
+  .small-projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+  .small-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 20px; transition: border-color 0.2s; display: flex; flex-direction: column; height: 100%; }
+  .small-card:hover { border-color: var(--muted2); }
+  .small-card-type { font-family: var(--mono); font-size: 10px; color: var(--muted2); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+  .small-card-name { font-family: var(--mono); font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 10px; line-height: 1.35; }
+  .small-card-desc { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 16px; flex: 1; }
+  .small-card-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); margin-top: auto; }
+  .small-card-stack { font-family: var(--mono); font-size: 10px; color: var(--muted2); }
+  /* EXPERIENCE */
+  .exp-list { border-left: 1px solid var(--border); padding-left: 36px; margin-left: 8px; }
+  .exp-item { position: relative; padding-bottom: 32px; }
+  .exp-item::before { content: ''; position: absolute; left: -37px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); box-shadow: 0 0 0 1px var(--accent); }
+  .exp-period { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+  .exp-current { font-family: var(--mono); font-size: 9px; padding: 2px 7px; border-radius: 2px; background: rgba(0,229,160,0.1); border: 1px solid rgba(0,229,160,0.25); color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; }
+  .exp-role { font-family: var(--mono); font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .exp-company { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+  .exp-points { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .exp-points li { font-size: 13.5px; color: var(--muted); padding-left: 18px; position: relative; line-height: 1.7; }
+  .exp-points li::before { content: '▸'; position: absolute; left: 0; color: var(--accent); font-size: 11px; top: 3px; }
+  /* ACTIVITIES */
+  .activities-grid { display: flex; flex-direction: column; gap: 10px; }
+  .activity-item { display: flex; align-items: baseline; gap: 14px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; transition: border-color 0.2s; }
+  .activity-item:hover { border-color: var(--muted2); }
+  .activity-dot { font-family: var(--mono); font-size: 10px; color: var(--accent); flex-shrink: 0; }
+  .activity-text { font-size: 13.5px; color: var(--muted); line-height: 1.65; }
+  .activity-text strong { color: var(--text); }
+  /* CONTACT */
+  .contact-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+  .contact-left p { font-size: 14.5px; color: var(--muted); line-height: 1.8; }
+  .contact-left p strong { color: var(--text); }
+  .contact-cards { display: flex; flex-direction: column; gap: 12px; }
+  .contact-card { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; text-decoration: none; transition: border-color 0.2s, transform 0.15s; }
+  .contact-card:hover { border-color: var(--accent); transform: translateX(3px); }
+  .contact-card-icon { color: var(--accent); flex-shrink: 0; }
+  .contact-card-content { display: flex; flex-direction: column; gap: 2px; }
+  .contact-card-label { font-family: var(--mono); font-size: 10px; color: var(--muted2); letter-spacing: 0.1em; text-transform: uppercase; }
+  .contact-card-value { font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+  footer { position: relative; z-index: 1; text-align: center; padding: 32px 48px; border-top: 1px solid var(--border); font-family: var(--mono); font-size: 11px; color: var(--muted2); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s, transform 0.6s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); margin-left: 2px; vertical-align: text-bottom; animation: blink 1.2s step-end infinite; }
+  @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 20px; }
+    section { padding: 64px 20px; }
+    .about-grid, .projects-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 40px; }
+    .project-card.featured { grid-column: span 1; grid-template-columns: 1fr; gap: 32px; }
+    .small-projects-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 42px; }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo">> kd_solanki<span class="cursor"></span></div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#experience">experience</a></li>
+    <li><a href="#activities">activities</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-status">
+    <span class="status-dot"></span>
+    Python Programmer · Computer Engineer in Artificial Intelligence
+  </div>
+  <h1>Krishykumari<br><span>Solanki</span></h1>
+  <p class="hero-sub">Final year BTech Computer Science (AI) student at the Institute of Advanced Research, Gandhinagar. I focus on applied machine learning and building systems that work with real data.</p>
+  <div class="hero-tags">
+    <span class="hero-tag">Machine Learning</span>
+    <span class="hero-tag">Computer Vision</span>
+    <span class="hero-tag">NLP</span>
+    <span class="hero-tag">Data Analysis</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">view projects</a>
+    <a href="mailto:kds99091@gmail.com" class="btn btn-ghost">get in touch</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="label">about</div>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid reveal">
+    <div class="about-text">
+      <p>
+        I am a final year BTech Computer Science (AI) student at the Institute of Advanced Research, Gandhinagar. 
+        My focus is on applied machine learning and building systems that work with real data.
+      </p>
+      <p>
+        I write Python for training detection models on hardware, building NLP pipelines, running regression tasks on actual datasets, 
+        and creating automation with LLM APIs. I am also interested in research and understanding how models are built and evaluated.
+      </p>
+      <p>
+        Currently I am interning at Nxon AI on computer vision for embedded systems. 
+        I am looking for roles in AI, machine learning, or research that involve technical work.
+      </p>
+      <div class="nielit-badge">
+        <div class="nielit-badge-icon">CERT</div>
+        <div class="nielit-badge-text">
+          Certificate Course in Artificial Intelligence and Machine Learning using Python
+          <span class="nielit-badge-sub">NIELIT &nbsp;·&nbsp; Grade S</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:24px;margin-bottom:20px;">
+        <div style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px;">BTech CSE · Artificial Intelligence</div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">Institute of Advanced Research, Gandhinagar</div>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted2);">Aug 2022 — Jun 2026 (Expected)</div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
+          <div style="font-family:var(--mono);font-size:26px;font-weight:700;color:var(--accent);">8.86</div>
+          <div style="font-size:11px;color:var(--muted);">CGPA / 10<br><span style="font-size:10px;color:var(--muted2);">till Semester 7</span></div>
+        </div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:10px;">Languages</div>
+        <div style="font-size:13.5px;color:var(--muted);">English &nbsp;·&nbsp; Hindi &nbsp;·&nbsp; Gujarati</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="label">technical skills</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-section reveal">
+    <div class="skill-group">
+      <div class="skill-group-title">Programming</div>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">C++</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Web</div>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Machine Learning & Data</div>
+      <div class="tags">
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">NumPy</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Tools</div>
+      <div class="tags">
+        <span class="tag">Git</span>
+        <span class="tag">n8n</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="label" style="color: var(--muted2);">working on</div>
+  <h2 class="section-title">Projects</h2>
+  
+  <div class="project-card featured reveal">
+    <div>
+      <div class="project-type">Agriculture · NLP</div>
+      <div class="project-name">GreenSutra — Agriculture Advisor System</div>
+      <div class="project-desc">
+        A crop recommendation system for farmers. It takes soil and weather inputs, runs classification models, 
+        and suggests suitable crops. It includes a chatbot that accepts input in English or Gujarati.
+      </div>
+      <div class="project-tech-row">NLP · Machine translation · Classification · REST APIs</div>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="stack-tag">Python</span>
+          <span class="stack-tag">FastAPI</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Firebase</span>
+          <span class="stack-tag">OpenWeatherAPI</span>
+          <span class="stack-tag">Google Translate API</span>
+        </div>
+        <a href="https://github.com/KapX09/Green_Sutra" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+    <div class="project-highlights">
+      <div class="highlight-item">Random Forest, SVM, and Logistic Regression trained on agricultural datasets for crop prediction</div>
+      <div class="highlight-item">FastAPI serves the backend; Firebase stores form data</div>
+      <div class="highlight-item">Chatbot translates Gujarati input, processes it, and replies in Gujarati</div>
+      <div class="highlight-item">Weather data from OpenWeatherAPI is used at runtime</div>
+      <div class="highlight-item">I handled the NLP pipeline, chatbot logic, and API integration (group project)</div>
+    </div>
+  </div>
+
+  <div style="height:28px;"></div>
+
+  <div class="projects-grid">
+    <div class="project-card reveal">
+      <div class="project-type">Computer Vision · Object Detection</div>
+      <div class="project-name">Object Detection & Licence Plate Reader</div>
+      <div class="project-desc">
+        Trained YOLOv8 and YOLOv5 on custom and COCO datasets for object detection on images, video, and live streams. 
+        Also built a system that detects licence plates in frames and reads the text.
+      </div>
+      <div class="project-tech-row">Computer Vision · Object Detection · OCR</div>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="stack-tag">PyTorch</span>
+          <span class="stack-tag">YOLOv8</span>
+          <span class="stack-tag">OpenCV</span>
+          <span class="stack-tag">Roboflow</span>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+          <a href="https://github.com/KapX09/ObjectDetection_YOLOv8" target="_blank" class="project-link">Detection ↗</a>
+          <a href="https://github.com/KapX09/licenseplate_detector" target="_blank" class="project-link">Licence Plate ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">AI Automation</div>
+      <div class="project-name">AI Agent & Automation Workflows</div>
+      <div class="project-desc">
+        Automation workflows built with n8n and Zapier using LLM APIs. Includes a chatbot with live search, 
+        a multi-agent chatbot, an appointment scheduler, and an email reply drafter.
+      </div>
+      <div class="project-tech-row">LLM APIs · Workflow Automation</div>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="stack-tag">n8n</span>
+          <span class="stack-tag">Zapier</span>
+          <span class="stack-tag">OpenAI API</span>
+          <span class="stack-tag">Gemini API</span>
+          <span class="stack-tag">SERP API</span>
+        </div>
+        <a href="https://github.com/KapX09/AI_agent_n8n_Chatbot" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Data Analysis · Regression</div>
+      <div class="project-name">Wind Turbine Power Forecasting</div>
+      <div class="project-desc">
+        Used SCADA data including wind speed, direction, and sensor readings to train regression models 
+        that predict power output. Work included data cleaning, feature selection, model comparison, 
+        and visualisation of predicted versus actual values.
+      </div>
+      <div class="project-tech-row">SCADA Data · Regression · Visualisation</div>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Pandas</span>
+          <span class="stack-tag">NumPy</span>
+          <span class="stack-tag">Matplotlib</span>
+        </div>
+        <a href="https://github.com/KKDS09/Forecasting-Wind-Turbine-Power-Output" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-type">Audio · Classification</div>
+      <div class="project-name">Music Genre Classification</div>
+      <div class="project-desc">
+        Loaded audio files, extracted MFCC features, then trained KNN, Logistic Regression, 
+        and Random Forest models. A voting classifier combines the three for prediction.
+      </div>
+      <div class="project-tech-row">Audio Processing · MFCC · Ensemble</div>
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="stack-tag">Librosa</span>
+          <span class="stack-tag">scikit-learn</span>
+          <span class="stack-tag">Pandas</span>
+        </div>
+        <a href="https://github.com/KapX09/Music_Genres_MLClassification" target="_blank" class="project-link">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Small Projects - restored exactly to the original HTML you gave me (all 5) -->
+  <div style="margin-top:56px;">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted2);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:20px;">Other projects</div>
+    <div class="small-projects-grid reveal">
+      <div class="small-card">
+        <div class="small-card-type">Recommendation · NLP</div>
+        <div class="small-card-name">Movie Recommendation System</div>
+        <div class="small-card-desc">TF-IDF content similarity to match films by description. Simple Gradio interface for input and output.</div>
+        <div class="small-card-footer">
+          <span class="small-card-stack">scikit-learn · Gradio · Pandas</span>
+          <a href="https://github.com/KapX09/Movie-Recommendation" target="_blank" class="project-link" style="font-size:10px;">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="small-card">
+        <div class="small-card-type">Deep Learning · Regression</div>
+        <div class="small-card-name">House Price Prediction (ANN)</div>
+        <div class="small-card-desc">Artificial neural network built with Keras on the California housing dataset. Covers layer design, training, and evaluation on a regression task.</div>
+        <div class="small-card-footer">
+          <span class="small-card-stack">Keras · TensorFlow · NumPy</span>
+        </div>
+      </div>
+      <div class="small-card">
+        <div class="small-card-type">ML · Classification</div>
+        <div class="small-card-name">Fraud Detection System</div>
+        <div class="small-card-desc">Random Forest classifier trained on transaction data to flag fraudulent entries.</div>
+        <div class="small-card-footer">
+          <span class="small-card-stack">scikit-learn · Pandas</span>
+          <span style="font-family:var(--mono);font-size:10px;color:var(--accent);">83% acc.</span>
+        </div>
+      </div>
+      <div class="small-card">
+        <div class="small-card-type">Python · Pathfinding</div>
+        <div class="small-card-name">Maze Solver</div>
+        <div class="small-card-desc">Visual maze solving in Python using pathfinding algorithms. Built to understand search and graph traversal in practice.</div>
+        <div class="small-card-footer">
+          <span class="small-card-stack">Python · pygame</span>
+          <a href="https://github.com/KapX09/pyGameMaze" target="_blank" class="project-link" style="font-size:10px;">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="small-card">
+        <div class="small-card-type">Python · Logic</div>
+        <div class="small-card-name">Python Games</div>
+        <div class="small-card-desc">Small Python game implementations including Sudoku. Logic and constraint solving written from scratch to understand the mechanics properly.</div>
+        <div class="small-card-footer">
+          <span class="small-card-stack">Python</span>
+          <a href="https://github.com/KapX09/Games" target="_blank" class="project-link" style="font-size:10px;">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="label">experience</div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-list reveal">
+    <div class="exp-item">
+      <div class="exp-period">
+        Jan 2026 — Jun 2026
+        <span class="exp-current">current</span>
+      </div>
+      <div class="exp-role">Embedded AI Intern</div>
+      <div class="exp-company">Nxon AI · Gandhinagar, India</div>
+      <ul class="exp-points">
+        <li>Training and testing detection models for deployment on embedded hardware</li>
+        <li>Running inference with PyTorch, TensorFlow, and OpenCV on the target device</li>
+        <li>Adjusting preprocessing steps to improve accuracy and reduce processing time on limited hardware</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIVITIES -->
+<section id="activities">
+  <div class="label">activities</div>
+  <h2 class="section-title">Activities & Certificates</h2>
+  <div class="activities-grid reveal">
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>CERTIFICATE OF COMPLETION</strong> Emerging Technologies (Machine Learning, Internet of Things, Deep Learning, Computer Vision and SAP Advanced Business Application Programming (ABAP) on Business Technology Platform (BTP)) – Code Unnati Program</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>Certificate of Completion</strong> 4-week virtual internship on Artificial Intelligence and Data Analytics focused on Green Skills – AICTE, Shell & Edunet (Skills4Future)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>Certificate of Achievement</strong> GDG on Campus Solution Challenge (Google Developer Groups)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>INTERNSHIP COMPLETION CERTIFICATE</strong> Web Designing Internship – Sparks To Ideas (26 May 2025 – 26 June 2025)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>5-Day AI Agents Intensive Course with Google</strong> – Badge earned (Kaggle + Google)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>Certificate of Participation</strong> SBI Life presents Hack-AI-Thon (powered by Hack2skill)</div>
+    </div>
+    <div class="activity-item">
+      <div class="activity-dot">▸</div>
+      <div class="activity-text"><strong>Certificate of Acknowledgement</strong> Bharatiya Antariksh Hackathon 2025 – ISRO (idea submission)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="label">contact</div>
+  <h2 class="section-title">Get in Touch</h2>
+  <div class="contact-wrapper reveal">
+    <div class="contact-left">
+      <p>I am open to AI and machine learning internships, research positions, and any work that involves technical implementation.</p>
+      <p style="margin-top:16px;">Reach me directly on email or find my work on GitHub.</p>
+    </div>
+    <div class="contact-cards">
+      <a href="mailto:kds99091@gmail.com" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-card-content">
+          <span class="contact-card-label">Email</span>
+          <span class="contact-card-value">kds99091@gmail.com</span>
+        </div>
+      </a>
+      <a href="https://github.com/KapX09" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        </div>
+        <div class="contact-card-content">
+          <span class="contact-card-label">GitHub</span>
+          <span class="contact-card-value">github.com/KapX09</span>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/kd-solanki-644b7a343" target="_blank" class="contact-card">
+        <div class="contact-card-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div class="contact-card-content">
+          <span class="contact-card-label">LinkedIn</span>
+          <span class="contact-card-value">kd-solanki-644b7a343</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent);">></span> Krishykumari Solanki · 2026
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+    navLinks.forEach(a => { 
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : ''; 
+    });
+  });
+</script>
+</body>
+</html>
